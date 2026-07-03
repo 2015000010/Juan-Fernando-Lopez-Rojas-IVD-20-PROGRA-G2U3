@@ -1,0 +1,43 @@
+﻿internal class Program
+{
+    private static void Main(string[] args)
+    {
+        int fila = 4;
+        int columna = 4;
+
+        int[,] tabla = new int[fila, columna];
+
+        for (int i = 0; i < fila; i++)
+        {
+            for (int j = 0; j < columna; j++)
+            {
+                Console.Write("Ingrese un número para la fila " + (i + 1) + " columna " + (j + 1) + ": ");
+                tabla[i, j] = int.Parse(Console.ReadLine());
+            }
+        }
+
+        int mayor = tabla[0, 0];
+        int x = 0;
+        int y = 0;
+
+        for (int i = 0; i < fila; i++)
+        {
+            for (int j = 0; j < columna; j++)
+            {
+                if (tabla[i, j] > mayor)
+                {
+                    mayor = tabla[i, j];
+                    x = i;
+                    y = j;
+                }
+            }
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("El número mayor es: " + mayor);
+        Console.WriteLine("Está en la fila: " + (x + 1));
+        Console.WriteLine("Está en la columna: " + (y + 1));
+
+        Console.ReadKey();
+    }
+}

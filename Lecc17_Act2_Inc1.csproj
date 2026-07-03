@@ -1,0 +1,34 @@
+﻿internal class Program
+{
+    private static void Main(string[] args)
+    {
+        int fila = 4;
+        int columna = 4;
+
+        int[,] matrizIdentidad = new int[fila, columna];
+
+        for (int i = 0; i < fila; i++)
+        {
+            for (int j = 0; j < columna; j++)
+            {
+                if (i == j)
+                    matrizIdentidad[i, j] = 1;
+                else
+                    matrizIdentidad[i, j] = 0;
+            }
+        }
+
+        Console.WriteLine("Matriz Identidad\n");
+
+        for (int i = 0; i < fila; i++)
+        {
+            for (int j = 0; j < columna; j++)
+            {
+                Console.Write(matrizIdentidad[i, j] + " ");
+            }
+            Console.WriteLine();
+        }
+
+        Console.ReadKey();
+    }
+}
